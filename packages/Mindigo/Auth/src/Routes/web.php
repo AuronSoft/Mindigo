@@ -10,9 +10,9 @@ Route::middleware(['web', 'guest'])->group(function () {
     Route::post('/login', [LoginController::class, 'store'])->name('login.store');
 
     Route::get('/forgot-password', [ForgotPasswordController::class, 'index'])->name('password.request');
-    Route::post('/forgot-password/send-otp', [ForgotPasswordController::class, 'sendOtp'])->name('password.send-otp');
-    Route::post('/forgot-password/verify-otp', [ForgotPasswordController::class, 'verifyOtp'])->name('password.verify-otp');
-    Route::post('/forgot-password/reset', [ForgotPasswordController::class, 'reset'])->name('password.reset');
+    Route::post('/forgot-password/send-otp', [ForgotPasswordController::class, 'sendOtp'])->name('password.send-otp')->middleware('throttle:password-otp-send');
+    Route::post('/forgot-password/verify-otp', [ForgotPasswordController::class, 'verifyOtp'])->name('password.verify-otp')->middleware('throttle:password-otp-verify');
+    Route::post('/forgot-password/reset', [ForgotPasswordController::class, 'reset'])->name('password.reset')->middleware('throttle:password-otp-verify');
 
     // Mindigo ID (passwordless)
     Route::prefix('Mindigo-id')->name('Mindigo-id.')->group(function () {
