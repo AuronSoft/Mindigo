@@ -16,8 +16,8 @@ Route::middleware(['web', 'guest'])->group(function () {
 
     // Mindigo ID (passwordless)
     Route::prefix('Mindigo-id')->name('Mindigo-id.')->group(function () {
-        Route::post('send', [MindigoIdController::class, 'send'])->name('send')->middleware('throttle:Mindigo-id-send');
-        Route::post('verify-otp', [MindigoIdController::class, 'verifyOtp'])->name('verify-otp')->middleware('throttle:Mindigo-id-otp');
+        Route::post('send', [MindigoIdController::class, 'send'])->name('send')->middleware('throttle:mindigo-id-send');
+        Route::post('verify-otp', [MindigoIdController::class, 'verifyOtp'])->name('verify-otp')->middleware('throttle:mindigo-id-otp');
     });
 });
 
