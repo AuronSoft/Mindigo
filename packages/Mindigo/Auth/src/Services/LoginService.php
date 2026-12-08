@@ -48,6 +48,14 @@ class LoginService
         }
 
         RateLimiter::clear($key);
+
+        if (! Auth::user()->is_active) {
+            Auth::logout();
+
+            throw ValidationException::withMessages([
+                'email' => __('Mindigo-auth::app.auth.account_suspended'),
+            ]);
+        }
     }
 
     public function persistSession(Request $request): void
