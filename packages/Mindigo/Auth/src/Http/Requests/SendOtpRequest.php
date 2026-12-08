@@ -21,7 +21,7 @@ class SendOtpRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'email' => ['required', 'email', 'exists:users,email'],
+            'email' => ['required', 'email'],
         ];
     }
 
@@ -30,7 +30,6 @@ class SendOtpRequest extends FormRequest
         return [
             'email.required' => __('Mindigo-auth::app.validation.email.required'),
             'email.email' => __('Mindigo-auth::app.validation.email.email'),
-            'email.exists' => __('Mindigo-auth::app.validation.email.exists'),
         ];
     }
 }

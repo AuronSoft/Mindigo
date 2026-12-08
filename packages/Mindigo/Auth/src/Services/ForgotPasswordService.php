@@ -16,6 +16,13 @@ class ForgotPasswordService
 
     public function sendOtp(array $data): void
     {
+        $user = User::where('email', $data['email'])->first();
+
+        // Trả về giống hệt nhau dù email có tồn tại hay không, để không lộ tài khoản.
+        if (! $user || ! $user->is_active) {
+            return;
+        }
+
         $otp = str_pad(random_int(0, 999999), 6, '0', STR_PAD_LEFT);
         $key = 'otp_'.md5($data['email']);
 
