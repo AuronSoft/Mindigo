@@ -10,12 +10,15 @@ use Mindigo\Auth\Models\User;
 
 class ForgotPasswordService
 {
+    private const MAX_ATTEMPTS = 5;
+
     public function sendOtp(array $data): void
     {
         $otp = str_pad(random_int(0, 999999), 6, '0', STR_PAD_LEFT);
         $key = 'otp_'.md5($data['email']);
 
         Cache::put($key, $otp, now()->addMinutes(10));
+        Cache::forget($this->attemptsKey($data['email']));
 
         Mail::to($data['email'])->send(
             new MindigoIdOtpMail($otp, $data['email'], 'forgot_password')
@@ -27,9 +30,15 @@ class ForgotPasswordService
         $key = 'otp_'.md5($data['email']);
         $cachedOtp = Cache::get($key);
 
-        if (! $cachedOtp || $cachedOtp !== $data['otp']) {
+        if (! is_string($cachedOtp) || ! hash_equals($cachedOtp, (string) $data['otp'])) {
+            $this->registerFailedAttempt($data['email'], $key);
+
             return false;
         }
+
+        // OTP chỉ dùng được một lần.
+        Cache::forget($key);
+        Cache::forget($this->attemptsKey($data['email']));
 
         Cache::put(
             'otp_verified_'.md5($data['email']),
@@ -55,5 +64,22 @@ class ForgotPasswordService
         Cache::forget($verifiedKey);
 
         return true;
+    }
+
+    private function registerFailedAttempt(string $email, string $otpKey): void
+    {
+        $attemptsKey = $this->attemptsKey($email);
+        Cache::add($attemptsKey, 0, now()->addMinutes(10));
+
+        if (Cache::increment($attemptsKey) >= self::MAX_ATTEMPTS) {
+            // Quá số lần sai: huỷ OTP, người dùng phải yêu cầu mã mới.
+            Cache::forget($otpKey);
+            Cache::forget($attemptsKey);
+        }
+    }
+
+    private function attemptsKey(string $email): string
+    {
+        return 'otp_attempts_'.md5($email);
     }
 }
