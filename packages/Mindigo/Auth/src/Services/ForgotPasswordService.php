@@ -2,9 +2,11 @@
 
 namespace Mindigo\Auth\Services;
 
+use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Str;
 use Mindigo\Auth\Mail\MindigoIdOtpMail;
 use Mindigo\Auth\Models\User;
 
@@ -58,7 +60,13 @@ class ForgotPasswordService
         }
 
         $employee = User::where('email', $data['email'])->firstOrFail();
-        $employee->update(['password' => Hash::make($data['password'])]);
+        $employee->forceFill([
+            'password' => Hash::make($data['password']),
+            // Vô hiệu hoá cookie "ghi nhớ đăng nhập" trên các thiết bị khác.
+            'remember_token' => Str::random(60),
+        ])->save();
+
+        event(new PasswordReset($employee));
 
         Cache::forget('otp_'.md5($data['email']));
         Cache::forget($verifiedKey);
