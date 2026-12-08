@@ -34,6 +34,8 @@ return Application::configure(basePath: dirname(__DIR__))
         // Chạy SetLocale cho toàn bộ web routes
         $middleware->web(append: [
             SetLocale::class,
+            // Đăng xuất ngay các phiên của tài khoản bị đình chỉ
+            CheckEmployeeActive::class,
         ]);
 
         $middleware->alias([
