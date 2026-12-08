@@ -47,7 +47,7 @@ class AuthServiceProvider extends ServiceProvider
             return Limit::perMinutes(10, 5)
                 ->by(strtolower($request->input('email')).'|'.$request->ip())
                 ->response(fn () => response()->json([
-                    'message' => 'Quá nhiều yêu cầu. Vui lòng thử lại sau.',
+                    'message' => __('Mindigo-auth::app.auth.too_many_requests'),
                 ], 429));
         });
 
@@ -56,7 +56,7 @@ class AuthServiceProvider extends ServiceProvider
             return Limit::perMinutes(10, 10)
                 ->by(strtolower($request->input('email')).'|'.$request->ip())
                 ->response(fn () => response()->json([
-                    'message' => 'Quá nhiều lần thử. Vui lòng thử lại sau.',
+                    'message' => __('Mindigo-auth::app.auth.too_many_attempts'),
                 ], 429));
         });
     }

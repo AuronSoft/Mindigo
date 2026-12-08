@@ -8,6 +8,9 @@ return [
     ],
 
     'auth' => [
+        'too_many_requests' => 'Quá nhiều yêu cầu. Vui lòng thử lại sau.',
+        'too_many_attempts' => 'Quá nhiều lần thử. Vui lòng thử lại sau.',
+
         'login_title' => 'Đăng nhập',
         'login_subtitle' => 'để tiếp tục với :platform',
         'platform' => 'Mindigo LMS',
