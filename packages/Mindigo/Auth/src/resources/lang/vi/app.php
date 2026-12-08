@@ -189,7 +189,7 @@ return [
             'description' => 'Nhập email để nhận mã OTP đặt lại mật khẩu.',
             'send_otp' => 'Gửi mã OTP',
             'email_required' => 'Vui lòng nhập email.',
-            'otp_sent' => 'Mã OTP đã được gửi đến email của bạn.',
+            'otp_sent' => 'Nếu email tồn tại trong hệ thống, mã OTP đã được gửi đến email đó.',
         ],
 
         'otp' => [
