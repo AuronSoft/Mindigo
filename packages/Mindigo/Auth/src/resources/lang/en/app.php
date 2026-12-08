@@ -8,6 +8,9 @@ return [
     ],
 
     'auth' => [
+        'too_many_requests' => 'Too many requests. Please try again later.',
+        'too_many_attempts' => 'Too many attempts. Please try again later.',
+
         'login_title' => 'Sign in',
         'login_subtitle' => 'to continue to :platform',
         'platform' => 'Mindigo LMS',
