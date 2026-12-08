@@ -30,6 +30,18 @@ class AuthServiceProvider extends ServiceProvider
 
     protected function registerRateLimiters(): void
     {
+        // Quên mật khẩu: gửi OTP tối đa 3 lần / 10 phút / per email+IP
+        RateLimiter::for('password-otp-send', function ($request) {
+            return Limit::perMinutes(10, 3)
+                ->by(strtolower((string) $request->input('email')).'|'.$request->ip());
+        });
+
+        // Quên mật khẩu: verify OTP / đặt lại mật khẩu tối đa 5 lần / 10 phút / per email+IP
+        RateLimiter::for('password-otp-verify', function ($request) {
+            return Limit::perMinutes(10, 5)
+                ->by(strtolower((string) $request->input('email')).'|'.$request->ip());
+        });
+
         // Gửi Magic Link / OTP: tối đa 5 lần / 10 phút / per email+IP
         RateLimiter::for('mindigo-id-send', function ($request) {
             return Limit::perMinutes(10, 5)
