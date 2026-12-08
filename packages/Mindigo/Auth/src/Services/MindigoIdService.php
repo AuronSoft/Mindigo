@@ -88,6 +88,17 @@ class MindigoIdService
         return hash_equals($record->otp, $otp) ? $record : null;
     }
 
+    /**
+     * Đánh dấu token đã dùng một cách nguyên tử. Trả về false nếu một
+     * request khác đã dùng token này trước.
+     */
+    public function consumeToken(MindigoIdToken $record): bool
+    {
+        return MindigoIdToken::whereKey($record->getKey())
+            ->where('used', false)
+            ->update(['used' => true]) === 1;
+    }
+
     public function loginUser(Request $request, User $user): void
     {
         Auth::login($user, remember: true);

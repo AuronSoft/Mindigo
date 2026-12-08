@@ -55,7 +55,11 @@ class MindigoIdController extends Controller
                 ->withErrors(['Mindigo_id' => __('Mindigo-auth::app.auth.account_not_found')]);
         }
 
-        $record->update(['used' => true]);
+        if (! $this->service->consumeToken($record)) {
+            return redirect()->route('login')
+                ->withErrors(['Mindigo_id' => __('Mindigo-auth::app.auth.magic_link_invalid')]);
+        }
+
         $this->service->loginUser($request, $user);
 
         if ($user->role === 'admin') {
@@ -84,7 +88,12 @@ class MindigoIdController extends Controller
             ], 422);
         }
 
-        $record->update(['used' => true]);
+        if (! $this->service->consumeToken($record)) {
+            return response()->json([
+                'message' => __('Mindigo-auth::app.auth.otp_invalid_expired'),
+            ], 422);
+        }
+
         $this->service->loginUser($request, $user);
 
         $redirect = $user->role === 'admin'
