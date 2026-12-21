@@ -5,6 +5,20 @@ Tất cả thay đổi đáng chú ý của Mindigo LMS được ghi lại trong
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/),
 và dự án tuân theo [Semantic Versioning](https://semver.org/lang/vi/).
 
+## [Unreleased]
+
+### Added
+
+- Bộ script `quality`, `quality:lint`, `quality:test`, `quality:security`, báo cáo JSON/JUnit và kiểm tra dependency/file nhạy cảm trong CI.
+- Kiểm thử hồi quy chặn session của tài khoản bị khóa cho admin, giáo viên và học sinh.
+- Tài liệu vận hành bộ kiểm tra và kết quả rà soát bảo mật ban đầu.
+
+### Fixed
+
+- Chặn tài khoản bị khóa tiếp tục sử dụng session trên các web route; JSON trả về HTTP 403.
+- Cố định thời gian của test lịch học để không phụ thuộc ngày chạy thực tế.
+- Tắt debug trong `.env.example`, dùng cấu hình local và để trống APP_KEY để sinh khi cài đặt.
+
 ## [0.1.1] - 2026-06-27
 
 ### Tổng quan

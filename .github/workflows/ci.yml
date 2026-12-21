@@ -9,6 +9,7 @@ on:
     branches:
       - main
       - dev
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -21,6 +22,7 @@ jobs:
   code-quality:
     name: Lint & tests
     runs-on: ubuntu-latest
+    timeout-minutes: 25
 
     steps:
       - name: Checkout source
@@ -57,19 +59,49 @@ jobs:
       - name: Install Node dependencies
         run: npm ci
 
-      - name: Build frontend assets
-        run: npm run build
-
-      - name: Lint PHP (Pint)
-        run: ./vendor/bin/pint --test
+      - name: Check source, formatting and frontend build
+        run: npm run quality:lint
 
       - name: Run Laravel tests
-        run: composer test
+        if: ${{ !cancelled() }}
+        run: npm run quality:test
+
+      - name: Upload quality reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: quality-reports
+          path: artifacts/quality/
+          retention-days: 7
+
+  security:
+    name: Dependency & repository security
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          coverage: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Audit locked dependencies and tracked files
+        run: npm run quality:security
+      - name: Upload security reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-reports
+          path: artifacts/quality/security/
+          retention-days: 7
 
   build-images:
     name: Build Docker images
     runs-on: ubuntu-latest
-    needs: code-quality
+    needs: [code-quality, security]
+    timeout-minutes: 25
 
     steps:
       - name: Checkout source
@@ -86,7 +118,8 @@ jobs:
     name: Auto-merge PR to dev
     if: github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'dev'
     runs-on: ubuntu-latest
-    needs: [code-quality, build-images]
+    needs: [code-quality, security, build-images]
+    timeout-minutes: 5
     permissions:
       contents: write
       pull-requests: write

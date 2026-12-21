@@ -15,6 +15,12 @@ class CheckEmployeeActive
             $request->session()->invalidate();
             $request->session()->regenerateToken();
 
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'message' => __('Mindigo-auth::app.auth.account_suspended'),
+                ], 403);
+            }
+
             return redirect()
                 ->route('login')
                 ->withErrors(['email' => __('Mindigo-auth::app.auth.account_suspended')]);

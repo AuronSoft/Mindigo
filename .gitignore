@@ -27,5 +27,6 @@ database.sqlite
 dump.rdb
 __pycache__/
 *.pyc
+/artifacts/
 
 dump.rdb

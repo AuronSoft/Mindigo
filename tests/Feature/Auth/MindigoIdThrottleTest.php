@@ -36,5 +36,4 @@ class MindigoIdThrottleTest extends TestCase
             'type' => 'otp',
         ])->assertStatus(429);
     }
-
 }

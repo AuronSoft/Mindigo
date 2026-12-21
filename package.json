@@ -3,6 +3,10 @@
     "private": true,
     "type": "module",
     "scripts": {
+        "quality": "node scripts/quality.mjs all",
+        "quality:lint": "node scripts/quality.mjs lint",
+        "quality:test": "node scripts/quality.mjs test",
+        "quality:security": "node scripts/quality.mjs security",
         "build": "vite build",
         "dev": "vite",
         "test:e2e": "playwright test",

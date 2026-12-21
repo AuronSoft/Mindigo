@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Carbon;
 use Mindigo\TeacherClassroom\Models\Classroom;
 use Mindigo\TeacherClassroom\Models\ClassroomSchedule;
 use Mindigo\TeacherCourse\Models\Course;
@@ -11,6 +12,14 @@ use Tests\TestCase;
 class AcademicCalendarPhaseTwentyTest extends TestCase
 {
     use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        // Keep the fixture's September sessions in the future regardless of the real date.
+        $this->travelTo(Carbon::parse('2026-09-01 07:00:00'));
+    }
 
     public function test_edit_explains_the_impact_on_linked_future_sessions(): void
     {
