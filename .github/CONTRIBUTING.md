@@ -16,6 +16,8 @@ Tạo issue bằng mẫu báo lỗi, đề xuất tính năng hoặc công việ
 
 ## Quy ước và kiểm tra
 
+Chạy `npm run quality` để kiểm tra tổng hợp, hoặc `quality:lint`, `quality:test`, `quality:security` để chạy riêng từng nhóm. Trên PowerShell có thể cần `npm.cmd`. Xem [cách chạy và đọc báo cáo](../docs/code-quality-security.md), bao gồm giới hạn của các kiểm tra và môi trường database test.
+
 - Theo `.editorconfig` và cách tổ chức của module hiện có. Không trộn định dạng lại toàn repo với sửa chức năng.
 - Kiểm tra phân quyền theo vai trò và phạm vi lớp học; dùng dữ liệu giả trong test, ảnh và log.
 - Với thay đổi PHP, chạy `vendor/bin/pint --test` (Windows: `php vendor/bin/pint --test`) và `composer test`. Trong lúc phát triển có thể chạy `php artisan test --filter=TenTest`.

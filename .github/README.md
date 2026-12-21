@@ -13,11 +13,11 @@
 
 ## Workflow hiện có
 
-- **CI**: chạy khi push/PR vào `main` hoặc `dev`; Pint, Laravel tests, build frontend rồi build hai Docker image. Workflow hiện cũng bật auto-merge cho PR vào `dev` sau các job CI; maintainer cần ruleset phù hợp để bảo đảm yêu cầu review.
+- **CI**: chạy khi push/PR vào `main` hoặc `dev`, hoặc chạy thủ công; dùng script kiểm tra source, Pint, Laravel tests, frontend build và audit dependency/file nhạy cảm. Build Docker và auto-merge vào `dev` chờ cả chất lượng code lẫn bảo mật; maintainer cần ruleset phù hợp để bảo đảm yêu cầu review. Xem [hướng dẫn kiểm tra](../docs/code-quality-security.md).
 - **Deploy**: push `main` hoặc chạy thủ công sẽ build/publish image lên GHCR. Job SSH production hiện bị tắt bằng điều kiện `false && ...`.
 - **Live classroom acceptance**: chạy thủ công hoặc lịch Chủ nhật 18:30 UTC; kiểm tra Chrome, Firefox và Edge. Đây không phải check bắt buộc cho mọi PR.
 
-Các workflow hiện có được giữ nguyên trong đợt chuẩn hóa cộng tác này. [Tài liệu webhook cũ](../docs/6-ci-cd-github-actions.md) mô tả phương án khác; lấy YAML trong `workflows/` làm nguồn xác định hành vi đang chạy.
+Workflow deploy và acceptance giữ nguyên cơ chế hiện tại. [Tài liệu webhook cũ](../docs/6-ci-cd-github-actions.md) mô tả phương án khác; lấy YAML trong `workflows/` làm nguồn xác định hành vi đang chạy.
 
 ## Thiết lập cần làm trên GitHub
 
@@ -25,7 +25,7 @@ Các file trong repo không tự bật những thiết lập dưới đây:
 
 1. Xác nhận `@scoppy9201` có quyền write; điều chỉnh CODEOWNERS nếu tài khoản thay đổi.
 2. Trong **Settings → Rules → Rulesets**, bảo vệ `main` và `dev` nếu sử dụng: yêu cầu PR, ít nhất một approval, review từ CODEOWNERS, xử lý hết discussion, chặn force push/xóa nhánh và thu hồi approval khi có commit mới.
-3. Sau lần CI đầu tiên, chọn các check thực tế **Lint & tests** và **Build Docker images** làm required checks. Không chọn workflow chỉ chạy lịch hoặc thủ công.
+3. Sau lần CI đầu tiên, chọn các check thực tế **Lint & tests**, **Dependency & repository security** và **Build Docker images** làm required checks. Không chọn workflow chỉ chạy lịch hoặc thủ công.
 4. Trong **Settings → General**, bật squash merge và tự xóa nhánh sau merge nếu phù hợp với nhóm. Auto-merge vào `dev` cần tùy chọn Allow auto-merge và vẫn phải tuân thủ ruleset.
 5. Trong **Settings → Code security**, bật Dependabot alerts/security updates và Private vulnerability reporting nếu repository hỗ trợ.
 6. Khi bật production deployment, cấu hình secrets/environment và reviewer của environment trước. Không bỏ điều kiện đang tắt deploy khi chưa có môi trường thật.

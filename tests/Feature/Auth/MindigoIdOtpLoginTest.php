@@ -3,6 +3,7 @@
 namespace Tests\Feature\Auth;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Routing\Middleware\ThrottleRequests;
 use Mindigo\Auth\Models\MindigoIdToken;
 use Mindigo\Auth\Models\User;
 use Mindigo\Auth\Services\MindigoIdService;
@@ -40,7 +41,7 @@ class MindigoIdOtpLoginTest extends TestCase
             'expires_at' => now()->addMinutes(15),
         ]);
 
-        $this->withoutMiddleware(\Illuminate\Routing\Middleware\ThrottleRequests::class)
+        $this->withoutMiddleware(ThrottleRequests::class)
             ->postJson(route('Mindigo-id.verify-otp'), [
                 'email' => 'student@example.com',
                 'otp' => '654321',
@@ -51,7 +52,7 @@ class MindigoIdOtpLoginTest extends TestCase
 
     public function test_wrong_otp_is_rejected(): void
     {
-        $this->withoutMiddleware(\Illuminate\Routing\Middleware\ThrottleRequests::class)
+        $this->withoutMiddleware(ThrottleRequests::class)
             ->postJson(route('Mindigo-id.verify-otp'), [
                 'email' => 'student@example.com',
                 'otp' => '000000',

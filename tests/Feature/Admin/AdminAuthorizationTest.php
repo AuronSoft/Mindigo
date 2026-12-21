@@ -77,16 +77,16 @@ class AdminAuthorizationTest extends TestCase
         ];
     }
 
-    // Inactive user
-    // AdminMiddleware only checks role, not is_active. Inactive admin still passes.
-    public function test_inactive_admin_still_passes_role_check(): void
+    public function test_inactive_admin_is_logged_out_before_accessing_dashboard(): void
     {
         /** @var User $inactive */
         $inactive = $this->createUser(['role' => 'admin', 'is_active' => false]);
 
         $this->actingAs($inactive)
             ->get('/dashboard')
-            ->assertOk();
+            ->assertRedirect('/login');
+
+        $this->assertGuest();
     }
 
     // Question-bank permission
