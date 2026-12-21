@@ -1,0 +1,23 @@
+name: Công việc kỹ thuật / tài liệu
+description: Theo dõi refactor, kiểm thử, CI, dependency hoặc tài liệu.
+title: "[Chore]: "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Hiện trạng và lý do cần thay đổi
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Phạm vi công việc
+      description: Nêu file/module liên quan và các giới hạn cần giữ.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Tiêu chí hoàn thành và cách kiểm tra
+    validations:
+      required: true
