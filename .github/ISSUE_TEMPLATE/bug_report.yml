@@ -1,0 +1,57 @@
+name: Báo lỗi
+description: Báo lỗi có các bước tái hiện trong Mindigo LMS.
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Tìm issue tương tự trước khi gửi. Không đăng mật khẩu, token, dữ liệu học sinh hoặc đề thi thật.
+        Với lỗ hổng bảo mật, làm theo [chính sách bảo mật](https://github.com/AuronSoft/Mindigo/blob/main/.github/SECURITY.md).
+  - type: dropdown
+    id: area
+    attributes:
+      label: Khu vực gặp lỗi
+      options:
+        - Admin / packages/Mindigo
+        - Giáo viên / packages/Teacher
+        - Học sinh / packages/Students
+        - Live session / media gateway
+        - Giao diện / assets
+        - CI / Docker / triển khai
+        - Khác hoặc chưa rõ
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Các bước tái hiện
+      description: Nêu vai trò tài khoản, điều kiện ban đầu và các thao tác cụ thể. Chỉ dùng dữ liệu giả.
+      placeholder: "1. Đăng nhập với vai trò..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Kết quả mong đợi
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Kết quả thực tế
+      description: Có thể đính kèm ảnh đã che dữ liệu cá nhân.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Môi trường
+      description: Commit/nhánh, hệ điều hành, PHP, Node.js, database, trình duyệt và cách chạy (local/Docker).
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log hoặc thông tin bổ sung
+      description: Chỉ gửi đoạn log liên quan đã xóa thông tin nhạy cảm; không gửi file .env.
+      render: text

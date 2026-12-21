@@ -1,0 +1,10 @@
+# Owners must have explicit write access to AuronSoft/Mindigo.
+# The last matching pattern wins. Add module teams below when available.
+* @scoppy9201
+
+# Require the maintainer's review for repository governance and automation.
+/.github/ @scoppy9201
+/.coderabbit.yaml @scoppy9201
+/Dockerfile* @scoppy9201
+/docker-compose*.yml @scoppy9201
+/deploy/ @scoppy9201

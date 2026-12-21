@@ -31,6 +31,7 @@
 - [Demo Accounts](#demo-accounts)
 - [Development Commands](#development-commands)
 - [Development Guidelines](#development-guidelines)
+- [Contributing](#contributing)
 - [License](#license)
 
 ---
@@ -487,6 +488,12 @@ docker compose -f docker-compose.dev.yml up -d --force-recreate app queue schedu
 - When adding a new package module, update Composer path repositories, PSR-4 autoloading, and service provider registration if auto-discovery is not available.
 
 ---
+
+## Contributing
+
+Read the [contribution guide](.github/CONTRIBUTING.md) before opening a pull request. Use the [issue forms](https://github.com/AuronSoft/Mindigo/issues/new/choose) for bugs, features, and maintenance tasks. See the [security policy](.github/SECURITY.md) for private vulnerability reports and the [code of conduct](.github/CODE_OF_CONDUCT.md) for participation guidelines.
+
+Repository maintainers can find workflow details and GitHub settings in [.github/README.md](.github/README.md).
 
 ## License
 

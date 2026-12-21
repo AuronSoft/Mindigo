@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Báo cáo lỗ hổng bảo mật
+    url: https://github.com/AuronSoft/Mindigo/blob/main/.github/SECURITY.md
+    about: Xem hướng dẫn báo cáo riêng tư trước khi chia sẻ thông tin lỗ hổng.

@@ -1,0 +1,30 @@
+name: Đề xuất tính năng
+description: Đề xuất cải tiến có vấn đề và tiêu chí nghiệm thu rõ ràng.
+title: "[Feature]: "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Vấn đề cần giải quyết
+      description: Ai gặp vấn đề, trong quy trình nào và ảnh hưởng ra sao?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Giải pháp đề xuất
+      description: Mô tả hành vi mong muốn và vai trò được phép sử dụng.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Tiêu chí nghiệm thu
+      placeholder: "- [ ] Giáo viên có thể..."
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Phương án khác và phạm vi ảnh hưởng
+      description: Nêu module, phân quyền, dữ liệu, migration hoặc giao diện có thể bị ảnh hưởng.
