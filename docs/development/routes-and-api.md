@@ -1,4 +1,6 @@
-# 4. Ghi chú Route/API của Mindigo LMS
+# Ghi chú Route/API của Mindigo LMS
+
+[Documentation index](../README.md)
 
 Mindigo LMS hiện ưu tiên mô hình **web application dùng session + Blade** thay vì REST API
 thuần token. Vì vậy phần lớn endpoint nằm trong `routes/web.php` của từng module, có CSRF,

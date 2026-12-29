@@ -1,5 +1,7 @@
 # Docker troubleshooting
 
+[Documentation index](../README.md)
+
 ## Docker build fails at COPY resources
 
 Symptom:

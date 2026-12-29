@@ -27,3 +27,11 @@ Dockerfile
 Dockerfile.app
 Dockerfile.nginx
 .dockerignore
+
+artifacts
+storage/app/*
+**/node_modules
+bootstrap/cache/*.php
+*.sql
+*.sqlite*
+*.tar.gz

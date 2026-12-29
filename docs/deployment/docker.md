@@ -1,4 +1,6 @@
-# 5. Hướng dẫn triển khai Mindigo LMS bằng Docker
+# Hướng dẫn triển khai Mindigo LMS bằng Docker
+
+[Documentation index](../README.md)
 
 Tài liệu này hướng dẫn đóng gói và chạy toàn bộ hệ thống **Mindigo LMS** (Laravel 12 +
 MySQL) bằng Docker, đồng thời giải thích nội dung từng file cấu hình. Phần cuối tổng hợp

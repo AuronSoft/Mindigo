@@ -13,11 +13,11 @@
 
 ## Workflow hiện có
 
-- **CI**: chạy khi push/PR vào `main` hoặc `dev`, hoặc chạy thủ công; dùng script kiểm tra source, Pint, Laravel tests, frontend build và audit dependency/file nhạy cảm. Build Docker và auto-merge vào `dev` chờ cả chất lượng code lẫn bảo mật; maintainer cần ruleset phù hợp để bảo đảm yêu cầu review. Xem [hướng dẫn kiểm tra](../docs/code-quality-security.md).
-- **Deploy**: push `main` hoặc chạy thủ công sẽ build/publish image lên GHCR. Job SSH production hiện bị tắt bằng điều kiện `false && ...`.
+- **CI**: chạy khi push/PR vào `main` hoặc `dev`, hoặc chạy thủ công; dùng script kiểm tra source, Pint, Laravel tests, frontend build và audit dependency/file nhạy cảm. Build Docker và auto-merge vào `dev` chờ cả chất lượng code lẫn bảo mật; maintainer cần ruleset phù hợp để bảo đảm yêu cầu review. Xem [hướng dẫn kiểm tra](../docs/development/code-quality-and-security.md).
+- **Deploy**: main runs CI before GHCR publication. See [release instructions](../docs/operations/production.md).
 - **Live classroom acceptance**: chạy thủ công hoặc lịch Chủ nhật 18:30 UTC; kiểm tra Chrome, Firefox và Edge. Đây không phải check bắt buộc cho mọi PR.
 
-Workflow deploy và acceptance giữ nguyên cơ chế hiện tại. [Tài liệu webhook cũ](../docs/6-ci-cd-github-actions.md) mô tả phương án khác; lấy YAML trong `workflows/` làm nguồn xác định hành vi đang chạy.
+Workflow deploy và acceptance giữ nguyên cơ chế hiện tại. [Tài liệu webhook cũ](../docs/deployment/webhook-and-ngrok.md) mô tả phương án khác; lấy YAML trong `workflows/` làm nguồn xác định hành vi đang chạy.
 
 ## Thiết lập cần làm trên GitHub
 

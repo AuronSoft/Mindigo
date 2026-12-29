@@ -1,5 +1,7 @@
 # Exam Phase 13 cutover runbook
 
+[Documentation index](../README.md)
+
 Phase 13 migrates the legacy `exams` domain to templates, sessions, candidates and session attempts. Legacy rows are never modified or deleted by migration.
 
 ## Safe production sequence
