@@ -14,7 +14,7 @@
         "blade-ui-kit/blade-heroicons": "^2.7",
         "laravel/framework": "^12.0",
         "laravel/reverb": "^1.11",
-        "laravel/tinker": "^2.10.1",
+        "laravel/tinker": "^3.2.0",
         "mindigo/audit-log": "*",
         "mindigo/academic-calendar": "*",
         "mindigo/auth": "*",
