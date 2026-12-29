@@ -1,4 +1,6 @@
-# 3. Hướng dẫn cấu hình Mail trong Mindigo LMS
+# Hướng dẫn cấu hình Mail trong Mindigo LMS
+
+[Documentation index](../README.md)
 
 Tài liệu này hướng dẫn cấu hình gửi email cho **Mindigo LMS**. Hệ thống dùng mail cho các
 luồng xác thực như OTP/Mindigo ID, magic link, reset mật khẩu và có thể mở rộng cho thông

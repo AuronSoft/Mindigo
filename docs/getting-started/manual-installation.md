@@ -1,8 +1,10 @@
-# 1. Hướng dẫn cài đặt Mindigo LMS trên máy local
+# Hướng dẫn cài đặt Mindigo LMS trên máy local
+
+[Documentation index](../README.md)
 
 Tài liệu này hướng dẫn cài đặt **Mindigo LMS** ở môi trường phát triển local. Hệ thống
 dùng **Laravel 12**, **PHP 8.2+**, **MySQL/MariaDB**, **Vite** và **Tailwind CSS v4**.
-Nếu muốn chạy bằng Docker, xem tiếp file `docs/5-docker-guide.md`.
+> Docker Compose is the standard local runtime. Start with [Docker local development](docker-local-development.md). Use this manual installation reference only when managing host services yourself. Run commands from the repository root.
 
 ---
 

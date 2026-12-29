@@ -1,5 +1,7 @@
 # Mindigo local development with isolated Docker images
 
+[Documentation index](../README.md)
+
 This environment runs the complete LMS without Laragon, host PHP, Composer,
 Node.js, MySQL or Redis. Application code and frontend assets run from the same
 image on the container's Linux filesystem. This avoids slow Windows bind mounts

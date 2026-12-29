@@ -1,5 +1,9 @@
 # CI/CD webhook + ngrok cho Mindigo
 
+[Documentation index](../README.md)
+
+> Historical webhook + ngrok deployment reference. For current CI/CD behavior, see the [GitHub guide](../../.github/MAINTAINERS.md) and [workflow definitions](../../.github/workflows/).
+
 Tài liệu này dùng cho môi trường:
 
 - Ubuntu Server chạy trong máy ảo VMware/VirtualBox.

@@ -1,4 +1,6 @@
-# 2. Kiến trúc hệ thống Mindigo LMS
+# Kiến trúc hệ thống Mindigo LMS
+
+[Documentation index](../README.md)
 
 Tài liệu này mô tả kiến trúc hiện tại của **Mindigo LMS**: cách chia module, luồng xử lý,
 vai trò người dùng và nguyên tắc mở rộng chức năng. Mục tiêu là giúp đọc code nhanh, sửa

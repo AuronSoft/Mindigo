@@ -26,6 +26,7 @@
 - [Demo Screens](#demo-screens)
 - [Module Architecture](#module-architecture)
 - [Tech Stack](#tech-stack)
+- [Documentation](#documentation)
 - [Local Setup](#local-setup)
 - [Production Deployment](#production-deployment)
 - [Demo Accounts](#demo-accounts)
@@ -206,6 +207,12 @@ Mindigo is organized as internal Composer path packages inside the `packages/` d
 
 ---
 
+## Documentation
+
+Start with the [documentation index](docs/README.md) for setup, architecture, development, deployment, and operations guides.
+
+---
+
 ## Local Setup
 
 Docker Compose is the standard local runtime. Only Docker Desktop (or Docker
@@ -259,7 +266,7 @@ docker compose -f docker-compose.dev.yml exec app php artisan migrate:status
 curl.exe -I http://127.0.0.1:8080/up
 ```
 
-See [docs/11-docker-local-development.md](docs/11-docker-local-development.md)
+See [docs/getting-started/docker-local-development.md](docs/getting-started/docker-local-development.md)
 for volumes, ports, rebuilding, testing, troubleshooting, and reset commands.
 
 ---
@@ -270,9 +277,7 @@ Mindigo can be deployed on an Ubuntu virtual machine with Docker Compose. This s
 
 For the full CI/CD webhook guide, see:
 
-```text
-docs/6-ci-cd-github-actions.md
-```
+[Webhook and ngrok deployment reference](docs/deployment/webhook-and-ngrok.md). For current CI/CD behavior, see the [GitHub workflow guide](.github/MAINTAINERS.md).
 
 ### 1. Server Requirements
 
@@ -493,7 +498,7 @@ docker compose -f docker-compose.dev.yml up -d --force-recreate app queue schedu
 
 Read the [contribution guide](.github/CONTRIBUTING.md) before opening a pull request. Use the [issue forms](https://github.com/AuronSoft/Mindigo/issues/new/choose) for bugs, features, and maintenance tasks. See the [security policy](.github/SECURITY.md) for private vulnerability reports and the [code of conduct](.github/CODE_OF_CONDUCT.md) for participation guidelines.
 
-Repository maintainers can find workflow details and GitHub settings in [.github/README.md](.github/README.md).
+Repository maintainers can find workflow details and GitHub settings in [.github/MAINTAINERS.md](.github/MAINTAINERS.md).
 
 ## License
 

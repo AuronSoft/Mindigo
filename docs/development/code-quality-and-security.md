@@ -1,5 +1,7 @@
 # Kiểm tra chất lượng code và bảo mật
 
+[Documentation index](../README.md)
+
 ## Môi trường và lệnh chạy
 
 Cần Git, PHP 8.3 (đồng bộ CI), Composer, Node.js/npm và dependency đã cài bằng `composer install`, `npm ci`. Trên Windows dùng `npm.cmd` nếu PowerShell chặn `npm.ps1`; không cần nới ExecutionPolicy. Composer trên Windows được tìm qua bản cài chuẩn `composer.bat`/`composer.phar` và chạy bằng PHP, không ghép lệnh shell.
