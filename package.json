@@ -16,9 +16,9 @@
         "live:media": "npm --prefix services/live-media-gateway run start:local"
     },
     "devDependencies": {
-        "@axe-core/playwright": "^4.13.0",
-        "@playwright/test": "^1.62.1",
-        "@tailwindcss/vite": "^4.2.4",
+        "@axe-core/playwright": "^4.14.1",
+        "@playwright/test": "^1.66.1",
+        "@tailwindcss/vite": "^4.3.5",
         "axios": "^1.8.2",
         "concurrently": "^9.0.1",
         "laravel-vite-plugin": "^1.2.0",
@@ -26,8 +26,8 @@
         "vite": "^6.2.4"
     },
     "dependencies": {
-        "laravel-echo": "^2.4.0",
-        "mediasoup-client": "^3.18.7",
+        "laravel-echo": "^2.6.5",
+        "mediasoup-client": "^3.29.2",
         "pusher-js": "^8.6.0"
     }
 }
