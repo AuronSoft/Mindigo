@@ -188,7 +188,7 @@ return [
             'description' => 'Enter your email to receive a password reset OTP.',
             'send_otp' => 'Send OTP',
             'email_required' => 'Please enter your email address.',
-            'otp_sent' => 'The OTP has been sent to your email.',
+            'otp_sent' => 'If the email is registered, an OTP has been sent to it.',
         ],
 
         'otp' => [

@@ -22,7 +22,10 @@ class MindigoIdController extends Controller
         $email = strtolower($request->email);
         $type = $request->type;
 
-        if (! $this->service->findUser($email)) {
+        $user = $this->service->findUser($email);
+
+        // Không gửi mã cho tài khoản không tồn tại hoặc đã bị đình chỉ.
+        if (! $user || ! $user->is_active) {
             return response()->json(['ok' => true]);
         }
 
@@ -53,6 +56,11 @@ class MindigoIdController extends Controller
         if (! $user) {
             return redirect()->route('login')
                 ->withErrors(['Mindigo_id' => __('Mindigo-auth::app.auth.account_not_found')]);
+        }
+
+        if (! $user->is_active) {
+            return redirect()->route('login')
+                ->withErrors(['Mindigo_id' => __('Mindigo-auth::app.auth.account_suspended')]);
         }
 
         if (! $this->service->consumeToken($record)) {
@@ -86,6 +94,12 @@ class MindigoIdController extends Controller
             return response()->json([
                 'message' => __('Mindigo-auth::app.auth.account_not_found'),
             ], 422);
+        }
+
+        if (! $user->is_active) {
+            return response()->json([
+                'message' => __('Mindigo-auth::app.auth.account_suspended'),
+            ], 403);
         }
 
         if (! $this->service->consumeToken($record)) {

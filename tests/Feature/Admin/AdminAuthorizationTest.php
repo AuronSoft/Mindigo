@@ -77,14 +77,16 @@ class AdminAuthorizationTest extends TestCase
         ];
     }
 
-    public function test_inactive_admin_is_logged_out_before_accessing_dashboard(): void
+    // Inactive user
+    // CheckEmployeeActive runs on every web request, so a suspended admin is logged out.
+    public function test_inactive_admin_is_logged_out(): void
     {
         /** @var User $inactive */
         $inactive = $this->createUser(['role' => 'admin', 'is_active' => false]);
 
         $this->actingAs($inactive)
             ->get('/dashboard')
-            ->assertRedirect('/login');
+            ->assertRedirect(route('login'));
 
         $this->assertGuest();
     }
