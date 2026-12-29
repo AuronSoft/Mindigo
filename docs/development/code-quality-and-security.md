@@ -41,7 +41,7 @@ Workflow CI dùng chung script với local. Job `Dependency & repository securit
 
 Trên GitHub, thêm `Dependency & repository security` cùng `Lint & tests` và `Build Docker images` vào required checks của ruleset. File workflow không tự cấu hình branch protection. Chỉ bật auto-merge khi ruleset đã yêu cầu review thích hợp.
 
-Workflow deploy hiện là workflow riêng; thay đổi này không chuyển cơ chế phát hành GHCR sang phụ thuộc CI. Cần kiểm tra kết quả CI trước phát hành và thiết lập gate phát hành riêng trước khi bật production deployment.
+Deploy calls CI before publishing images. See [release instructions](../operations/production.md).
 
 ## Kết quả rà soát ban đầu — 2026-12-22
 

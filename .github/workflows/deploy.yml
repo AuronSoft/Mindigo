@@ -20,7 +20,11 @@ env:
   IMAGE_WEB: ghcr.io/${{ github.repository_owner }}/mindigo-nginx
 
 jobs:
+  verify:
+    uses: ./.github/workflows/ci.yml
   build-and-push:
+    needs: verify
+    if: github.ref == 'refs/heads/main'
     name: Build & push images to GHCR
     runs-on: ubuntu-latest
 
@@ -51,8 +55,7 @@ jobs:
         with:
           images: ${{ env.IMAGE_APP }}
           tags: |
-            type=raw,value=latest,enable={{is_default_branch}}
-            type=sha,prefix=sha-
+            type=raw,value=sha-${{ github.sha }}
 
       - name: Extract metadata (tags) for nginx
         id: meta-web
@@ -60,8 +63,7 @@ jobs:
         with:
           images: ${{ env.IMAGE_WEB }}
           tags: |
-            type=raw,value=latest,enable={{is_default_branch}}
-            type=sha,prefix=sha-
+            type=raw,value=sha-${{ github.sha }}
 
       - name: Build & push app image
         uses: docker/build-push-action@v6
@@ -84,48 +86,3 @@ jobs:
           labels: ${{ steps.meta-web.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
-
-  deploy:
-    name: Deploy to production server
-    runs-on: ubuntu-latest
-    needs: build-and-push
-    if: false && github.ref == 'refs/heads/main'  # TODO: xóa "false &&" khi có server thật
-    environment: production
-
-    steps:
-      - name: Checkout source
-        uses: actions/checkout@v4
-
-      - name: Deploy via SSH
-        uses: appleboy/ssh-action@v1
-        with:
-          host: ${{ secrets.DEPLOY_HOST }}
-          username: ${{ secrets.DEPLOY_USER }}
-          key: ${{ secrets.DEPLOY_SSH_KEY }}
-          port: ${{ secrets.DEPLOY_PORT || 22 }}
-          script: |
-            set -e
-
-            REPO_DIR="${{ secrets.DEPLOY_DIR }}"
-            APP_IMAGE="ghcr.io/${{ github.repository_owner }}/mindigo-app:latest"
-            WEB_IMAGE="ghcr.io/${{ github.repository_owner }}/mindigo-nginx:latest"
-
-            echo "==> Login GHCR"
-            echo "${{ secrets.GHCR_TOKEN }}" | docker login ghcr.io -u "${{ secrets.GHCR_USERNAME }}" --password-stdin
-
-            echo "==> Pull latest images"
-            docker pull "$APP_IMAGE"
-            docker pull "$WEB_IMAGE"
-
-            cd "$REPO_DIR"
-
-            echo "==> Export image vars & deploy via compose"
-            APP_IMAGE="$APP_IMAGE" WEB_IMAGE="$WEB_IMAGE" \
-              docker compose pull
-            APP_IMAGE="$APP_IMAGE" WEB_IMAGE="$WEB_IMAGE" \
-              docker compose up -d --no-deps app web
-
-            echo "==> Cleanup old images"
-            docker image prune -f
-
-            echo "==> Deploy completed"
