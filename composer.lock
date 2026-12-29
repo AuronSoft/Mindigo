@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "1d040fcb9698d507ab69e3642174672c",
+    "content-hash": "b27585076cc2faf49d41ca1734d7ddb6",
     "packages": [
         {
             "name": "barryvdh/laravel-dompdf",
@@ -2043,33 +2043,32 @@
         },
         {
             "name": "laravel/tinker",
-            "version": "v2.11.1",
+            "version": "v3.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/laravel/tinker.git",
-                "reference": "c9f80cc835649b5c1842898fb043f8cc098dd741"
+                "reference": "0630f3d4dc64d7800e7f5dded22ea3362ed52adb"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laravel/tinker/zipball/c9f80cc835649b5c1842898fb043f8cc098dd741",
-                "reference": "c9f80cc835649b5c1842898fb043f8cc098dd741",
+                "url": "https://api.github.com/repos/laravel/tinker/zipball/0630f3d4dc64d7800e7f5dded22ea3362ed52adb",
+                "reference": "0630f3d4dc64d7800e7f5dded22ea3362ed52adb",
                 "shasum": ""
             },
             "require": {
-                "illuminate/console": "^6.0|^7.0|^8.0|^9.0|^10.0|^11.0|^12.0",
-                "illuminate/contracts": "^6.0|^7.0|^8.0|^9.0|^10.0|^11.0|^12.0",
-                "illuminate/support": "^6.0|^7.0|^8.0|^9.0|^10.0|^11.0|^12.0",
-                "php": "^7.2.5|^8.0",
-                "psy/psysh": "^0.11.1|^0.12.0",
-                "symfony/var-dumper": "^4.3.4|^5.0|^6.0|^7.0|^8.0"
+                "illuminate/console": "^12.0|^13.0",
+                "illuminate/contracts": "^12.0|^13.0",
+                "illuminate/support": "^12.0|^13.0",
+                "php": "^8.2",
+                "psy/psysh": "^0.12.19",
+                "symfony/var-dumper": "^7.0|^8.0"
             },
             "require-dev": {
-                "mockery/mockery": "~1.3.3|^1.4.2",
                 "phpstan/phpstan": "^1.10",
-                "phpunit/phpunit": "^8.5.8|^9.3.3|^10.0"
+                "phpunit/phpunit": "^10.5|^11.5|^12.5|^13.4"
             },
             "suggest": {
-                "illuminate/database": "The Illuminate Database package (^6.0|^7.0|^8.0|^9.0|^10.0|^11.0|^12.0)."
+                "illuminate/database": "The Illuminate Database package (^12.0|^13.0)."
             },
             "type": "library",
             "extra": {
@@ -2077,6 +2076,9 @@
                     "providers": [
                         "Laravel\\Tinker\\TinkerServiceProvider"
                     ]
+                },
+                "branch-alias": {
+                    "dev-master": "3.x-dev"
                 }
             },
             "autoload": {
@@ -2103,9 +2105,9 @@
             ],
             "support": {
                 "issues": "https://github.com/laravel/tinker/issues",
-                "source": "https://github.com/laravel/tinker/tree/v2.11.1"
+                "source": "https://github.com/laravel/tinker/tree/v3.2.0"
             },
-            "time": "2026-02-06T14:12:35+00:00"
+            "time": "2026-11-11T14:11:46+00:00"
         },
         {
             "name": "league/commonmark",
@@ -2733,7 +2735,7 @@
         },
         {
             "name": "mindigo/academic-calendar",
-            "version": "dev-chore/code-quality-security-checks",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "packages/Mindigo/AcademicCalendar",
@@ -2769,7 +2771,7 @@
         },
         {
             "name": "mindigo/audit-log",
-            "version": "dev-chore/code-quality-security-checks",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "packages/Mindigo/AuditLog",
@@ -2799,7 +2801,7 @@
         },
         {
             "name": "mindigo/auth",
-            "version": "dev-chore/code-quality-security-checks",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "packages/Mindigo/Auth",
@@ -2865,7 +2867,7 @@
         },
         {
             "name": "mindigo/core",
-            "version": "dev-chore/code-quality-security-checks",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "packages/Mindigo/Core",
@@ -2895,7 +2897,7 @@
         },
         {
             "name": "mindigo/dashboard",
-            "version": "dev-chore/code-quality-security-checks",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "packages/Mindigo/Dashboard",
@@ -2925,7 +2927,7 @@
         },
         {
             "name": "mindigo/exam-management",
-            "version": "dev-chore/code-quality-security-checks",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "packages/Mindigo/ExamManagement",
@@ -2955,7 +2957,7 @@
         },
         {
             "name": "mindigo/learning-tools",
-            "version": "dev-chore/code-quality-security-checks",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "packages/Mindigo/LearningTools",
@@ -2985,7 +2987,7 @@
         },
         {
             "name": "mindigo/notification",
-            "version": "dev-chore/code-quality-security-checks",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "packages/Mindigo/Notification",
@@ -3015,7 +3017,7 @@
         },
         {
             "name": "mindigo/profile",
-            "version": "dev-chore/code-quality-security-checks",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "packages/Mindigo/Profile",
@@ -3045,7 +3047,7 @@
         },
         {
             "name": "mindigo/question-bank",
-            "version": "dev-chore/code-quality-security-checks",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "packages/Mindigo/QuestionBank",
@@ -3075,7 +3077,7 @@
         },
         {
             "name": "mindigo/report",
-            "version": "dev-chore/code-quality-security-checks",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "packages/Mindigo/Report",
@@ -3105,7 +3107,7 @@
         },
         {
             "name": "mindigo/role-permission",
-            "version": "dev-chore/code-quality-security-checks",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "packages/Mindigo/RolePermission",
@@ -3135,7 +3137,7 @@
         },
         {
             "name": "mindigo/student-assignment",
-            "version": "dev-chore/code-quality-security-checks",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "packages/Students/StudentAssignment",
@@ -3165,7 +3167,7 @@
         },
         {
             "name": "mindigo/student-classroom",
-            "version": "dev-chore/code-quality-security-checks",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "packages/Students/StudentClassroom",
@@ -3195,7 +3197,7 @@
         },
         {
             "name": "mindigo/student-dashboard",
-            "version": "dev-chore/code-quality-security-checks",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "packages/Students/StudentDashboard",
@@ -3225,7 +3227,7 @@
         },
         {
             "name": "mindigo/student-discussion",
-            "version": "dev-chore/code-quality-security-checks",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "packages/Students/StudentDiscussion",
@@ -3255,7 +3257,7 @@
         },
         {
             "name": "mindigo/student-exam",
-            "version": "dev-chore/code-quality-security-checks",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "packages/Students/StudentExam",
@@ -3285,7 +3287,7 @@
         },
         {
             "name": "mindigo/student-history",
-            "version": "dev-chore/code-quality-security-checks",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "packages/Students/StudentHistory",
@@ -3315,7 +3317,7 @@
         },
         {
             "name": "mindigo/student-leaderboard",
-            "version": "dev-chore/code-quality-security-checks",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "packages/Students/StudentLeaderboard",
@@ -3345,7 +3347,7 @@
         },
         {
             "name": "mindigo/student-live-session",
-            "version": "dev-chore/code-quality-security-checks",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "packages/Students/StudentLiveSession",
@@ -3375,7 +3377,7 @@
         },
         {
             "name": "mindigo/student-notebook",
-            "version": "dev-chore/code-quality-security-checks",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "packages/Students/StudentNotebook",
@@ -3405,7 +3407,7 @@
         },
         {
             "name": "mindigo/student-practice",
-            "version": "dev-chore/code-quality-security-checks",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "packages/Students/StudentPractice",
@@ -3439,7 +3441,7 @@
         },
         {
             "name": "mindigo/student-progress",
-            "version": "dev-chore/code-quality-security-checks",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "packages/Students/StudentProgress",
@@ -3469,7 +3471,7 @@
         },
         {
             "name": "mindigo/student-schedule",
-            "version": "dev-chore/code-quality-security-checks",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "packages/Students/StudentSchedule",
@@ -3500,7 +3502,7 @@
         },
         {
             "name": "mindigo/subject-management",
-            "version": "dev-chore/code-quality-security-checks",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "packages/Mindigo/SubjectManagement",
@@ -3530,7 +3532,7 @@
         },
         {
             "name": "mindigo/support-management",
-            "version": "dev-chore/code-quality-security-checks",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "packages/Mindigo/SupportManagement",
@@ -3560,7 +3562,7 @@
         },
         {
             "name": "mindigo/system-setting",
-            "version": "dev-chore/code-quality-security-checks",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "packages/Mindigo/SystemSetting",
@@ -3590,7 +3592,7 @@
         },
         {
             "name": "mindigo/teacher-announcement",
-            "version": "dev-chore/code-quality-security-checks",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "packages/Teacher/TeacherAnnouncement",
@@ -3620,7 +3622,7 @@
         },
         {
             "name": "mindigo/teacher-assignment",
-            "version": "dev-chore/code-quality-security-checks",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "packages/Teacher/TeacherAssignment",
@@ -3650,7 +3652,7 @@
         },
         {
             "name": "mindigo/teacher-calendar",
-            "version": "dev-chore/code-quality-security-checks",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "packages/Teacher/TeacherCalendar",
@@ -3682,7 +3684,7 @@
         },
         {
             "name": "mindigo/teacher-classroom",
-            "version": "dev-chore/code-quality-security-checks",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "packages/Teacher/TeacherClassroom",
@@ -3712,7 +3714,7 @@
         },
         {
             "name": "mindigo/teacher-course",
-            "version": "dev-chore/code-quality-security-checks",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "packages/Teacher/TeacherCourse",
@@ -3742,7 +3744,7 @@
         },
         {
             "name": "mindigo/teacher-dashboard",
-            "version": "dev-chore/code-quality-security-checks",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "packages/Teacher/TeacherDashboard",
@@ -3773,7 +3775,7 @@
         },
         {
             "name": "mindigo/teacher-discussion",
-            "version": "dev-chore/code-quality-security-checks",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "packages/Teacher/TeacherDiscussion",
@@ -3803,7 +3805,7 @@
         },
         {
             "name": "mindigo/teacher-exam",
-            "version": "dev-chore/code-quality-security-checks",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "packages/Teacher/TeacherExam",
@@ -3833,7 +3835,7 @@
         },
         {
             "name": "mindigo/teacher-live-session",
-            "version": "dev-chore/code-quality-security-checks",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "packages/Teacher/TeacherLiveSession",
@@ -3864,7 +3866,7 @@
         },
         {
             "name": "mindigo/teacher-onboarding",
-            "version": "dev-chore/code-quality-security-checks",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "packages/Teacher/TeacherOnboarding",
@@ -3894,7 +3896,7 @@
         },
         {
             "name": "mindigo/teacher-question",
-            "version": "dev-chore/code-quality-security-checks",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "packages/Teacher/TeacherQuestion",
@@ -3924,7 +3926,7 @@
         },
         {
             "name": "mindigo/teacher-result",
-            "version": "dev-chore/code-quality-security-checks",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "packages/Teacher/TeacherResult",
@@ -3954,7 +3956,7 @@
         },
         {
             "name": "mindigo/user-management",
-            "version": "dev-chore/code-quality-security-checks",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "packages/Mindigo/UserManagement",
